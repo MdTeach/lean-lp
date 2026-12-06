@@ -1,4 +1,4 @@
-// Sets up the testnet demo on a 10 HBAR budget. Creating a token ($1) and a pool ($10) costs about 230 HBAR, so
+// Sets up a testnet market on a 10 HBAR budget. Creating a token ($1) and a pool ($10) costs about 230 HBAR, so
 // this uses an existing SaucerSwap V2 token/HBAR pool instead: CLXY/WHBAR at the 0.3% fee tier, thin enough that
 // a $0.10 trade fails a 1% brief. CLXY stands in for the issuer's token. The pool has to be one QuoterV2 can quote
 // both ways: on Hedera the quoter runs a real swap into itself, so it reverts for any token it is not associated
@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ethers } from 'ethers';
-import type { DemoBriefs } from '../src/lib/agent/brief';
+import type { PresetBriefs } from '../src/lib/agent/brief';
 import type { TxRecord } from '../src/lib/agent/evidence';
 import { HASHSCAN_TESTNET, MARKET_FILE, MIRROR_TESTNET, ROOT, SAUCERSWAP_TESTNET, idToEvm, type MarketConfig } from '../src/lib/config';
 import { approveAll, estimateGas, executeContract, must, operatorFromEnv, withEvm, type Operator } from '../src/lib/hedera/executor';
@@ -37,7 +37,7 @@ const ROUTER_ABI = new ethers.Interface([
   'function multicall(bytes[] data) payable returns (bytes[] results)',
 ]);
 
-const BRIEFS: DemoBriefs = {
+const BRIEFS: PresetBriefs = {
   default: 'Use at most $0.25 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 1% worse than our reference price.',
   smallBudget: 'Use at most $0.05 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 1% worse than our reference price.',
   belowFee: 'Use at most $0.25 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 0.2% worse than our reference price.',
@@ -100,7 +100,7 @@ async function main() {
     network: 'testnet',
     mirrorUrl: MIRROR_TESTNET,
     hashscanUrl: HASHSCAN_TESTNET,
-    referenceLabel: `Existing SaucerSwap V2 testnet pool; CLXY stands in for the issuer's token. Reference: 1 HBAR = $${hbarUsd} (Hedera network exchange rate) and 1 CLXY = ${whbarPerClxy.toFixed(4)} HBAR = $${clxyUsd} (the pool price when this demo was configured).`,
+    referenceLabel: `Existing SaucerSwap V2 testnet pool; CLXY stands in for the issuer's token. Reference: 1 HBAR = $${hbarUsd} (Hedera network exchange rate) and 1 CLXY = ${whbarPerClxy.toFixed(4)} HBAR = $${clxyUsd} (the pool price when this market was configured).`,
     pool: { id: info.contract_id, evm: POOL, feePips: FEE },
     base: { id: CLXY.id, evm: clxyEvm, symbol: 'CLXY', decimals: CLXY.decimals, refUsd: clxyUsd },
     quote: { id: WHBAR.token, evm: whbarEvm, symbol: 'WHBAR', decimals: 8, refUsd: hbarUsd },
@@ -119,7 +119,7 @@ async function main() {
   m.setup = {
     createdAt: new Date().toISOString(),
     txIds: txs.map((x) => x.txId),
-    note: `Inventory: ${(Number(BUY_CLXY) / 1e6).toFixed(3)} CLXY bought in this pool before the reference was read, and ${hbar(WRAP_TINYBAR)} wrapped to WHBAR. The pool was created by someone else; this demo only adds a position.`,
+    note: `Inventory: ${(Number(BUY_CLXY) / 1e6).toFixed(3)} CLXY bought in this pool before the reference was read, and ${hbar(WRAP_TINYBAR)} wrapped to WHBAR. The pool was created by someone else; lean-lp only adds a position.`,
   };
   fs.writeFileSync(MARKET_FILE, JSON.stringify(m, null, 2) + '\n');
   const end = await hbarBalance(op);

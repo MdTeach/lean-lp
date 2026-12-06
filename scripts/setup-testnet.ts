@@ -44,7 +44,7 @@ async function main() {
   };
 
   if (!st.depth) {
-    const r = await createFungible(op, 'Depth Demo Token (testnet fixture)', 'DEPTH', 6, 100_000_000);
+    const r = await createFungible(op, 'Depth Token (testnet fixture)', 'DEPTH', 6, 100_000_000);
     st.depth = r.tokenId;
     step(r.tx);
   }

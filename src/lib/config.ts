@@ -1,4 +1,4 @@
-import type { DemoBriefs } from './agent/brief';
+import type { PresetBriefs } from './agent/brief';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,8 +26,8 @@ export interface MarketConfig {
   quote: TokenConfig; // the token customers pay with
   contracts: { factory: string; positionManager: string; quoter: string; lpNft: string };
   setup?: { createdAt: string; txIds: string[]; note: string };
-  /** Demo briefs sized for this market; the $10,000 / $500 defaults when absent. */
-  briefs?: DemoBriefs;
+  /** Preset briefs sized for this market; the $10,000 / $500 defaults when absent. */
+  briefs?: PresetBriefs;
 }
 
 /** SaucerSwap V2 testnet deployment ids from docs.saucerswap.finance/developers/contracts. */
@@ -52,6 +52,5 @@ export function loadMarket(): MarketConfig | null {
 }
 
 export const idToEvm = (id: string) => '0x' + BigInt(id.split('.')[2]).toString(16).padStart(40, '0');
-export const evmToId = (evm: string) => `0.0.${BigInt(evm)}`;
 /** EVM address for a Hedera id or an address that is already EVM. */
 export const toEvm = (idOrAddr: string) => (idOrAddr.startsWith('0x') ? idOrAddr : idToEvm(idOrAddr));

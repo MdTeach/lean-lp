@@ -123,7 +123,7 @@ describe('parseBrief', () => {
   });
 });
 
-describe('demo sequence (same briefs and seed as scripts/demo.ts and setup-testnet.ts)', () => {
+describe('scenario sequence (same briefs and seed as scripts/demo.ts and setup-testnet.ts)', () => {
   it.each([true, false])('refused, improved, compliant, refused on structure (base is token0: %s)', async (baseIsToken0) => {
     const m = testMarket(baseIsToken0, 1500);
     const chain = new MemoryChain(m).seed(1500, 50);

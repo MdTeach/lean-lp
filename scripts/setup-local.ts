@@ -63,7 +63,7 @@ async function main() {
   };
 
   const token = compileFixtureToken();
-  const depth = await deploy('DEPTH (fixture, 6 dp)', token, ['Depth Demo Token (local fixture)', 'DEPTH', 6, 100_000_000n * 10n ** 6n]);
+  const depth = await deploy('DEPTH (fixture, 6 dp)', token, ['Depth Token (local fixture)', 'DEPTH', 6, 100_000_000n * 10n ** 6n]);
   const tusd = await deploy('tUSD (fixture, 6 dp)', token, ['Test USD (local fixture, $1 by definition)', 'tUSD', 6, 10_000_000n * 10n ** 6n]);
   const factory = await deploy('UniswapV3Factory', artifact('@uniswap/v3-core/artifacts/contracts/UniswapV3Factory.sol/UniswapV3Factory.json'), []);
   must(await send(signer, 'enable 0.15% fee tier (spacing 30)', { to: factory.addr, data: factory.contract.interface.encodeFunctionData('enableFeeAmount', [FEE, 30]) }));

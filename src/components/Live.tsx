@@ -1,5 +1,5 @@
 'use client';
-import type { DemoBriefs } from '@/lib/agent/brief';
+import type { PresetBriefs } from '@/lib/agent/brief';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RunEvidence } from '@/lib/agent/evidence';
 import { EvidenceCard, ImpactChart, LiveQuotes, QuoteTable, VerdictPill } from './Evidence';
@@ -57,7 +57,7 @@ export function LiveCheck() {
   );
 }
 
-const presetList = (b: DemoBriefs) => [
+const presetList = (b: PresetBriefs) => [
   { label: 'Default brief', text: b.default },
   { label: 'Small budget', text: b.smallBudget },
   { label: 'Tolerance below fee', text: b.belowFee },
@@ -65,7 +65,7 @@ const presetList = (b: DemoBriefs) => [
 ];
 
 /** Lets a visitor try any brief against the live pool. Always a dry run. */
-export function DryRun({ presets }: { presets: DemoBriefs }) {
+export function DryRun({ presets }: { presets: PresetBriefs }) {
   const PRESETS = presetList(presets);
   const [text, setText] = useState(PRESETS[0].text);
   const [ev, setEv] = useState<RunEvidence | null>(null);

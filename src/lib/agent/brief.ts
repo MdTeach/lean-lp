@@ -10,22 +10,22 @@ export const DEFAULT_BRIEF_TEXT =
 
 export const MAX_BRIEF_CHARS = 1000;
 
-/** The briefs the page, the presets and the demo script use; a market config can replace them to fit its scale. */
-export interface DemoBriefs {
+/** The briefs the page, the presets and the scenario script use; a market config can replace them to fit its scale. */
+export interface PresetBriefs {
   default: string;
   smallBudget: string;
   belowFee: string;
   bigger: string;
 }
 
-export const DEFAULT_BRIEFS: DemoBriefs = {
+export const DEFAULT_BRIEFS: PresetBriefs = {
   default: DEFAULT_BRIEF_TEXT,
   smallBudget: 'Use at most $300 of inventory. Let customers buy or sell the same $500 worth of our token at no more than 1% worse than our reference price.',
   belowFee: 'Use at most $10,000 of inventory. Let customers buy or sell the same $500 worth of our token at no more than 0.1% worse than our reference price.',
   bigger: 'Use at most $10,000 of inventory. Let customers buy or sell the same $2,000 worth of our token at no more than 0.5% worse than our reference price.',
 };
 
-export const briefsFor = (m: { briefs?: DemoBriefs } | null | undefined): DemoBriefs => m?.briefs ?? DEFAULT_BRIEFS;
+export const briefsFor = (m: { briefs?: PresetBriefs } | null | undefined): PresetBriefs => m?.briefs ?? DEFAULT_BRIEFS;
 
 const NUM = String.raw`\d[\d,]*(?:\.\d+)?|\.\d+`;
 // Words may follow a space; single letters must touch the number ("$5k", not "$500 b/c" or "$500 m.").
@@ -171,7 +171,3 @@ export function validateBrief(b: Brief): Brief | { error: string } {
   return b;
 }
 
-export const briefToText = (b: Omit<Brief, 'text'>) =>
-  `Use at most $${b.budgetUsd.toLocaleString('en-US')} of inventory. Let customers buy or sell the same $${b.notionalUsd.toLocaleString(
-    'en-US',
-  )} worth of our token at no more than ${b.toleranceBps / 100}% worse than our reference price.`;
