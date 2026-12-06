@@ -86,7 +86,9 @@ export function solve(input: SolveInput): SolveResult {
     const unit = 10n ** 18n;
     const unitCost = costOf(tl, tu, unit).costUsd;
     if (!(unitCost > 0)) return null;
-    const lCap = BigInt(Math.floor((limitUsd / unitCost) * 1e6)) * (unit / 1_000_000n);
+    // Scaled as a float, not in 1e-6 steps of `unit`: on pools whose decimals make 1e18 liquidity worth millions of
+    // dollars, a small budget is far below one step.
+    const lCap = BigInt(Math.floor((limitUsd / unitCost) * Number(unit)));
     const passes = (L: bigint) => {
       const r = checkSides(withPosition(state, tl, tu, L), baseIsToken0, targets, targets.margin);
       return r.buy.pass && r.sell.pass;
