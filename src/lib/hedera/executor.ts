@@ -210,7 +210,9 @@ export async function mintPosition(op: Operator, m: MarketConfig, o: MintOrder, 
       },
     ]);
     const data = NPM_ABI.encodeFunctionData('multicall', [[mint, NPM_ABI.encodeFunctionData('refundETH')]]);
-    const gas = await estimateGas(op, m.contracts.positionManager, data, payable, 1_500_000);
+    // The mirror node cannot simulate the LP NFT mint (INVALID_NFT_ID), so this usually takes the fallback. Mints on
+    // the SaucerSwap testnet manager use 0.7M to 1.5M gas; 1.5M has run out.
+    const gas = await estimateGas(op, m.contracts.positionManager, data, payable, 2_200_000);
     const tx = await executeContract(op, label, m.contracts.positionManager, data, gas, payable);
     keep([tx]);
     return { txs, mintFeeHbar: (Number(feeTinybar) / 1e8).toFixed(4) };
