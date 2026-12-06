@@ -1,0 +1,50 @@
+{
+  "name": "lean-lp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "setup": "tsx scripts/setup-testnet.ts",
+    "agent": "tsx scripts/agent.ts",
+    "validate-sim": "tsx scripts/validate-sim.ts",
+    "demo": "tsx scripts/demo.ts",
+    "anvil": "anvil --code-size-limit 100000 --state .anvil/state.json --silent",
+    "setup:local": "tsx scripts/setup-local.ts",
+    "demo:local": "MARKET_CONFIG=config/market.local.json EVIDENCE_DIR=evidence/local tsx scripts/demo.ts",
+    "agent:local": "MARKET_CONFIG=config/market.local.json EVIDENCE_DIR=evidence/local tsx scripts/agent.ts",
+    "dev:local": "MARKET_CONFIG=config/market.local.json EVIDENCE_DIR=evidence/local EXECUTE_ENABLED=true ADMIN_TOKEN=${ADMIN_TOKEN:-local-anvil} next dev -p 3300",
+    "setup:budget": "tsx scripts/setup-testnet-budget.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@hashgraph/sdk": "^2.81.0",
+    "ethers": "^6.17.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^4.9.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@uniswap/v3-core": "^1.0.1",
+    "@uniswap/v3-periphery": "^1.4.4",
+    "solc": "^0.8.28",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  }
+}
