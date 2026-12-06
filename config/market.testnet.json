@@ -1,0 +1,46 @@
+{
+  "network": "testnet",
+  "mirrorUrl": "https://testnet.mirrornode.hedera.com",
+  "hashscanUrl": "https://hashscan.io/testnet",
+  "referenceLabel": "Existing SaucerSwap V2 testnet pool; CLXY stands in for the issuer's token. Reference: 1 HBAR = $0.0485033 (Hedera network exchange rate) and 1 CLXY = 81.3434 HBAR = $3.94542 (the pool price when this demo was configured).",
+  "pool": {
+    "id": "0.0.2661060",
+    "evm": "0x372189bc32d617b120cd8efa7cbbd7017a344c7b",
+    "feePips": 3000
+  },
+  "base": {
+    "id": "0.0.5365",
+    "evm": "0x00000000000000000000000000000000000014f5",
+    "symbol": "CLXY",
+    "decimals": 6,
+    "refUsd": 3.94542
+  },
+  "quote": {
+    "id": "0.0.15058",
+    "evm": "0x0000000000000000000000000000000000003ad2",
+    "symbol": "WHBAR",
+    "decimals": 8,
+    "refUsd": 0.0485033
+  },
+  "contracts": {
+    "factory": "0.0.1197038",
+    "positionManager": "0.0.1308184",
+    "quoter": "0.0.1390002",
+    "lpNft": "0.0.1310436"
+  },
+  "briefs": {
+    "default": "Use at most $0.25 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 1% worse than our reference price.",
+    "smallBudget": "Use at most $0.05 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 1% worse than our reference price.",
+    "belowFee": "Use at most $0.25 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 0.2% worse than our reference price.",
+    "bigger": "Use at most $1 of inventory. Let customers buy or sell the same $0.30 worth of our token at no more than 1% worse than our reference price."
+  },
+  "setup": {
+    "createdAt": "2026-12-06T07:50:10.662Z",
+    "txIds": [
+      "0.0.11758111@1796543389.670199341",
+      "0.0.11758111@1796543396.055446216",
+      "0.0.11758111@1796543398.953219677"
+    ],
+    "note": "Inventory: 0.015 CLXY bought in this pool before the reference was read, and 2.0000 HBAR wrapped to WHBAR. The pool was created by someone else; this demo only adds a position."
+  }
+}

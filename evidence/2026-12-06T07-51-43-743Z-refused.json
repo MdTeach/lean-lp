@@ -1,0 +1,97 @@
+{
+  "id": "2026-12-06T07-51-43-743Z-refused",
+  "createdAt": "2026-12-06T07:51:43.744Z",
+  "mode": "executed",
+  "brief": {
+    "text": "Use at most $0.05 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 1% worse than our reference price.",
+    "budgetUsd": 0.05,
+    "notionalUsd": 0.1,
+    "toleranceBps": 100
+  },
+  "market": {
+    "poolId": "0.0.2661060",
+    "poolEvm": "0x372189bc32d617b120cd8efa7cbbd7017a344c7b",
+    "feePips": 3000,
+    "base": {
+      "id": "0.0.5365",
+      "symbol": "CLXY",
+      "refUsd": 3.94542
+    },
+    "quote": {
+      "id": "0.0.15058",
+      "symbol": "WHBAR",
+      "refUsd": 0.0485033
+    },
+    "referenceLabel": "Existing SaucerSwap V2 testnet pool; CLXY stands in for the issuer's token. Reference: 1 HBAR = $0.0485033 (Hedera network exchange rate) and 1 CLXY = 81.3434 HBAR = $3.94542 (the pool price when this demo was configured)."
+  },
+  "quantity": {
+    "units": "25345",
+    "display": "0.025345 CLXY",
+    "refUsd": 3.94542
+  },
+  "thresholds": {
+    "buyMaxUsd": 0.100999999887382,
+    "sellMinUsd": 0.099000000264192,
+    "note": "Pool fees are inside every quote. Hedera network fees (gas and the HBAR position fee) are excluded and listed separately."
+  },
+  "before": {
+    "source": "QuoterV2 on chain",
+    "takenAt": "2026-12-06T07:51:45.041Z",
+    "buy": {
+      "ok": true,
+      "amount": "211212502",
+      "usd": 0.102445033482566,
+      "limitUsd": 0.100999999887382,
+      "pass": false
+    },
+    "sell": {
+      "ok": true,
+      "amount": "201368652",
+      "usd": 0.09767044138551599,
+      "limitUsd": 0.099000000264192,
+      "pass": false
+    },
+    "pass": false,
+    "spotUsd": 3.9457989823968265,
+    "activeLiquidity": "109544508"
+  },
+  "decision": {
+    "verdict": "refused",
+    "headline": "Refused: the brief cannot be met within the budget.",
+    "reasons": [
+      "The cheapest position that passes both tests needs $0.13 of inventory; the budget is $0.05.",
+      "Nothing was deposited."
+    ],
+    "refusal": "over-budget"
+  },
+  "transactions": [],
+  "fees": {
+    "note": "Network fees are paid in HBAR by the operator and are not part of the inventory budget."
+  },
+  "trace": [
+    {
+      "at": "2026-12-06T07:51:43.757Z",
+      "step": "Brief parsed: budget $0.05, trade $0.10, tolerance 1%. Fixed quantity 0.025345 CLXY at $3.94542 reference."
+    },
+    {
+      "at": "2026-12-06T07:51:44.658Z",
+      "step": "Pool read: spot $3.945799 per CLXY, active liquidity 109544508, 0 initialized ticks."
+    },
+    {
+      "at": "2026-12-06T07:51:45.041Z",
+      "step": "Before (QuoterV2): buy $0.1024 (fail) vs max $0.101, sell $0.0977 (fail) vs min $0.099."
+    },
+    {
+      "at": "2026-12-06T07:51:45.042Z",
+      "step": "Model check: local simulator reproduces both QuoterV2 quotes to the smallest unit."
+    },
+    {
+      "at": "2026-12-06T07:51:45.060Z",
+      "step": "Search: 207 tick ranges evaluated with the exact swap model."
+    },
+    {
+      "at": "2026-12-06T07:51:45.060Z",
+      "step": "Decision: Refused: the brief cannot be met within the budget."
+    }
+  ]
+}

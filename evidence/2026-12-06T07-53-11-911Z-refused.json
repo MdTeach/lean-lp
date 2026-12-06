@@ -1,0 +1,93 @@
+{
+  "id": "2026-12-06T07-53-11-911Z-refused",
+  "createdAt": "2026-12-06T07:53:11.911Z",
+  "mode": "executed",
+  "brief": {
+    "text": "Use at most $0.25 of inventory. Let customers buy or sell the same $0.10 worth of our token at no more than 0.2% worse than our reference price.",
+    "budgetUsd": 0.25,
+    "notionalUsd": 0.1,
+    "toleranceBps": 20
+  },
+  "market": {
+    "poolId": "0.0.2661060",
+    "poolEvm": "0x372189bc32d617b120cd8efa7cbbd7017a344c7b",
+    "feePips": 3000,
+    "base": {
+      "id": "0.0.5365",
+      "symbol": "CLXY",
+      "refUsd": 3.94542
+    },
+    "quote": {
+      "id": "0.0.15058",
+      "symbol": "WHBAR",
+      "refUsd": 0.0485033
+    },
+    "referenceLabel": "Existing SaucerSwap V2 testnet pool; CLXY stands in for the issuer's token. Reference: 1 HBAR = $0.0485033 (Hedera network exchange rate) and 1 CLXY = 81.3434 HBAR = $3.94542 (the pool price when this demo was configured)."
+  },
+  "quantity": {
+    "units": "25345",
+    "display": "0.025345 CLXY",
+    "refUsd": 3.94542
+  },
+  "thresholds": {
+    "buyMaxUsd": 0.100200000038106,
+    "sellMinUsd": 0.099800000113468,
+    "note": "Pool fees are inside every quote. Hedera network fees (gas and the HBAR position fee) are excluded and listed separately."
+  },
+  "before": {
+    "source": "QuoterV2 on chain",
+    "takenAt": "2026-12-06T07:53:13.299Z",
+    "buy": {
+      "ok": true,
+      "amount": "208133631",
+      "usd": 0.10095167944482301,
+      "limitUsd": 0.100200000038106,
+      "pass": false
+    },
+    "sell": {
+      "ok": true,
+      "amount": "204498555",
+      "usd": 0.099188547627315,
+      "limitUsd": 0.099800000113468,
+      "pass": false
+    },
+    "pass": false,
+    "spotUsd": 3.9457989823968265,
+    "activeLiquidity": "439880628"
+  },
+  "decision": {
+    "verdict": "refused",
+    "headline": "Refused: the pool fee alone (0.30%) uses up the 0.2% tolerance.",
+    "reasons": [
+      "Every buy pays the fee on top of the price and every sell pays it out of the proceeds, so even unlimited depth cannot meet this brief (the agent also keeps a 5 bps safety margin).",
+      "Nothing was deposited."
+    ],
+    "refusal": "fee-exceeds-tolerance"
+  },
+  "transactions": [],
+  "fees": {
+    "note": "Network fees are paid in HBAR by the operator and are not part of the inventory budget."
+  },
+  "trace": [
+    {
+      "at": "2026-12-06T07:53:11.911Z",
+      "step": "Brief parsed: budget $0.25, trade $0.10, tolerance 0.2%. Fixed quantity 0.025345 CLXY at $3.94542 reference."
+    },
+    {
+      "at": "2026-12-06T07:53:12.916Z",
+      "step": "Pool read: spot $3.945799 per CLXY, active liquidity 439880628, 2 initialized ticks."
+    },
+    {
+      "at": "2026-12-06T07:53:13.299Z",
+      "step": "Before (QuoterV2): buy $0.1010 (fail) vs max $0.1002, sell $0.0992 (fail) vs min $0.0998."
+    },
+    {
+      "at": "2026-12-06T07:53:13.300Z",
+      "step": "Model check: local simulator reproduces both QuoterV2 quotes to the smallest unit."
+    },
+    {
+      "at": "2026-12-06T07:53:13.300Z",
+      "step": "Decision: Refused: the pool fee alone (0.30%) uses up the 0.2% tolerance."
+    }
+  ]
+}
