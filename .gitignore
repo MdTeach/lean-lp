@@ -11,3 +11,5 @@ config/market.local.json
 evidence/local
 report
 *.mp4
+voiceover
+AGENTS.md
